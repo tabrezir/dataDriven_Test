@@ -1,0 +1,39 @@
+Sauce lab is a cloud based test automation platform 
+where teams can test web and mobile application
+across wide range of browsers, device and OS
+
+Test scenario: login functionality
+Edge, Safari, Opera, Firefox, Chrome
+
+Can be integrated to CI/CD pipeline
+
+developer shares apk file (android package kit)
+download from email, install file, drag and drop file in sauce lab
+
+android studio - virtual devices
+
+ipa - ios App package
+
+Sauce lab app installed in laptop - 28 days free version
+
+
+saucelab.com >> signup with google >> for School, Myself, Both, Manual testing
+Mobile app >> Mobile Real and Mobile Virtual
+
+Mobile Real >> 
+
+
+Download sample apk
+App management >>  upload apk >> click play button >> Start test >> device starting
+
+Live >> Cross Browser >> Desktop >> Start Test >> Take Screenshot
+
+saucedemo.com >> standard user >>
+
+
+BrowserStack App Live - Alternative similar to saucelab
+
+
+
+
+

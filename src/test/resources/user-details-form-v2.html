@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Information Form</title>
+  <style>
+    :root{
+      --bg: #0b0f14;
+      --card: #0f1620;
+      --border: rgba(255,255,255,0.12);
+      --text: #e9edf2;
+      --muted: rgba(233,237,242,0.8);
+      --input-bg: rgba(255,255,255,0.06);
+      --btn-bg: #2563eb;
+      --btn-bg-hover: #1d4ed8;
+      --btn-text: #ffffff;
+      --focus: rgba(37, 99, 235, 0.55);
+      --success-bg: rgba(34, 197, 94, 0.12);
+      --success-border: rgba(34, 197, 94, 0.35);
+      --success-text: rgba(220, 252, 231, 0.95);
+    }
+
+    *{ box-sizing: border-box; }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .card{
+      width: min(820px, 100%);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.45);
+    }
+
+    h1{
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: .2px;
+    }
+
+    p.sub{
+      margin: 0 0 18px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    form{
+      display: grid;
+      gap: 12px;
+    }
+
+    .row{
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.02);
+    }
+
+    label{
+      font-weight: 600;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .hint{
+      display:block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    input, select{
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      outline: none;
+      font-size: 14px;
+    }
+
+    input::placeholder{
+      color: rgba(233,237,242,0.55);
+    }
+
+    input:focus, select:focus{
+      border-color: rgba(37,99,235,0.8);
+      box-shadow: 0 0 0 4px var(--focus);
+    }
+
+    .actions{
+      display:flex;
+      justify-content:center;
+      padding-top: 10px;
+    }
+
+    button{
+      padding: 11px 26px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform .06s ease, background .18s ease;
+      min-width: 160px;
+    }
+
+    button:hover{ background: var(--btn-bg-hover); }
+    button:active{ transform: translateY(1px); }
+
+    .message{
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      display:none; /* shown after submit */
+    }
+
+    .message.success{
+      display:block;
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px){
+      .row{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>User Details</h1>
+    <p class="sub">Fill in the information below and click Submit.</p>
+
+    <form id="userForm">
+      <div class="row">
+        <label for="firstName">First Name <span class="hint">As on ID</span></label>
+        <input id="firstName" name="firstName" type="text" placeholder="Enter first name" required />
+      </div>
+
+      <div class="row">
+        <label for="lastName">Last Name <span class="hint">As on ID</span></label>
+        <input id="lastName" name="lastName" type="text" placeholder="Enter last name" required />
+      </div>
+
+      <div class="row">
+        <label for="ssn">Social Security Number <span class="hint">Format: XXX-XX-XXXX</span></label>
+        <input id="ssn" name="ssn" type="text" placeholder="123-45-6789" inputmode="numeric" />
+      </div>
+
+      <div class="row">
+        <label for="dob">Date of Birth</label>
+        <input id="dob" name="dob" type="text" placeholder="MM/DD/YYYY" required />
+      </div>
+
+      <div class="row">
+        <label for="citizenship">Citizenship Status</label>
+        <select id="citizenship" name="citizenship" required>
+          <option value="" selected disabled>Select status</option>
+          <option value="citizen">US citizen</option>
+          <option value="green_card">Green card</option>
+          <option value="on_permit">On permit</option>
+          <option value="non_citizen">Non citizen</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="homePhone">Home Phone Number</label>
+        <input id="homePhone" name="homePhone" type="text" placeholder="(555) 555-5555"/>
+      </div>
+
+      <div class="row">
+        <label for="mobilePhone">Mobile Phone Number</label>
+        <input id="mobilePhone" name="mobilePhone" type="text" placeholder="(555) 555-5555"/>
+      </div>
+
+      <div class="row">
+        <label for="email">Email Address</label>
+        <input id="email" name="email" type="email" placeholder="name@email.com" autocomplete="email" required />
+      </div>
+
+      <div class="actions">
+        <button id="submitBtn" type="submit">Submit</button>
+      </div>
+
+      <!-- Bottom message -->
+      <div id="submitMessage" class="message" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <script>
+    (function(){
+      const form = document.getElementById("userForm");
+      const msg = document.getElementById("submitMessage");
+      const citizenship = document.getElementById("citizenship");
+
+      function clearAndReset(){
+        // Clear all inputs
+        form.querySelectorAll("input").forEach(i => i.value = "");
+        // Reset dropdown to placeholder
+        citizenship.selectedIndex = 0;
+      }
+
+      function showSuccess(){
+        msg.textContent = "Data Successfully Submitted";
+        msg.className = "message success";
+      }
+
+      form.addEventListener("submit", function(e){
+        e.preventDefault(); // prevent real submit/navigation
+        clearAndReset();
+        showSuccess();
+      });
+    })();
+  </script>
+</body>
+</html>
